@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nepal Encyclopedia</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="/Icon.ico">
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    
+    <h1> Nepal Encyclopedia 🇳🇵</h1>
+    <input type="text" id="search" placeholder="Search places..." />
+  </div>
+  <div id="map-overlay"></div>
+  <div id="map"></div>
+
+<div class="filter-panel" >
+  
+  <select id="districtFilter">
+
+</div>
+  <!-- Glass Card -->
+  <div id="card" class="card hidden">
+    <span id="closeBtn">✖</span>
+
+    <h2 id="placeName"></h2>
+
+    <img id="placeImage" src="" />
+
+    <p id="placeDesc"></p>
+
+    <div class="info">
+      <p><b>Route:</b> <span id="route"></span></p>
+      <p><b>Hospitality:</b> <span id="hospitality"></span></p>
+      <p><b>Access:</b> <span id="access"></span></p>
+    </div>
+
+    <iframe id="video" src="" allowfullscreen></iframe>
+  </div>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

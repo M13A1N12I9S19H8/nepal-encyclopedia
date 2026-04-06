@@ -1,0 +1,134 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: rgb(67, 59, 218);
+}
+
+/* Top Bar */
+.topbar {
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+  justify-content: right;
+  width: 100%;
+  padding: 10px;
+  z-index: 1000;
+  text-align: center;
+}
+
+#search {
+  margin-top: 5px;
+  margin-right: 100px;
+  padding-left: 100px;
+  padding: 12px 20px;
+  width: 250px;
+  height: 25px;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+
+  background: rgba(255,255,255,0.1);
+  color: rgb(42, 31, 199);
+
+  backdrop-filter: blur(10px);
+
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.4),
+              inset -2px -2px 5px rgba(255,255,255,0.1);
+}
+
+/* Map */
+#map {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+#map-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+
+
+  background: rgb(218, 196, 59);
+  opacity: 0.1;
+  z-index: 2;
+  pointer-events: none;
+}
+/* Glass Card */
+.card {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 380px;
+  max-height: 80vh;
+  overflow-y: auto;
+  text-decoration-color: #0f172a;
+  padding: 20px;
+  border-radius: 25px;
+
+  backdrop-filter: blur(25px);
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255,255,255,0.2);
+
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+
+  z-index: 2000;
+  transition: 0.3s ease;
+}
+
+.card.show {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.hidden {
+  display: none;
+}
+
+#closeBtn {
+  float: right;
+  color: black;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 15px;
+  margin: 10px 0;
+}
+
+.card iframe {
+  width: 100%;
+  height: 200px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.filter-panel {
+  position: absolute;
+  padding-left: 100px;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 10px 15px;
+  color: #fff;
+  font-weight: 600;
+  z-index: 999;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+#districtFilter {
+  margin-left: 10px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  color: #000;
+  font-weight: 500;
+}
