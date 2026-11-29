@@ -1,52 +1,383 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <title>Nepal Encyclopedia</title>
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/x-icon" href="/Icon.ico">
-  <!-- Leaflet -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
-
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NepalEpedia – Nepal-Encyclopedia: the all-in-one guide to Nepal</title>
+<meta name="description" content="NepalEpedia is an interactive encyclopedia and travel guide to Nepal: all 77 districts, metropolitan and sub-metropolitan cities, peaks, lakes, parks, pilgrimage sites and UNESCO heritage on one map.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%B0%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<!-- Fonts (optional; used by the "Readable font" accessibility option) -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<!-- Map libraries -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 
-  <div class="topbar">
-    
-    <h1> Nepal Encyclopedia 🇳🇵</h1>
-    <input type="text" id="search" placeholder="Search places..." />
-  </div>
-  <div id="map-overlay"></div>
-  <div id="map"></div>
+<header class="site-header wrap">
+  <div class="glass bar" style="position:relative">
+    <a class="brand" href="#home" aria-label="NepalEpedia home">
+      <span class="logo" aria-hidden="true">⛰️</span>
+      <span>NepalEpedia<small>NEPAL-ENCYCLOPEDIA</small></span>
+    </a>
+    <nav class="main glass" id="main-nav" aria-label="Main navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Nepal</a></li>
+        <li><a href="#explore">Map</a></li>
+        <li><a href="#places">Places</a></li>
+        <li><a href="#provinces">Provinces</a></li>
+        <li><a href="#guide">Guide</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
+      </ul>
+    </nav>
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to night mode"><span aria-hidden="true" id="theme-ico">🌙</span><span class="sr-only" id="theme-txt">Night mode</span></button>
+    <button class="icon-btn" id="a11y-btn" type="button" aria-expanded="false" aria-controls="a11y-panel"><span aria-hidden="true">♿</span><span>Access</span></button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span aria-hidden="true">☰</span></button>
 
-<div class="filter-panel" >
-  
-  <select id="districtFilter">
-
-</div>
-  <!-- Glass Card -->
-  <div id="card" class="card hidden">
-    <span id="closeBtn">✖</span>
-
-    <h2 id="placeName"></h2>
-
-    <img id="placeImage" src="" />
-
-    <p id="placeDesc"></p>
-
-    <div class="info">
-      <p><b>Route:</b> <span id="route"></span></p>
-      <p><b>Hospitality:</b> <span id="hospitality"></span></p>
-      <p><b>Access:</b> <span id="access"></span></p>
+    <div class="glass a11y-panel" id="a11y-panel" role="region" aria-label="Accessibility settings" hidden>
+      <h2>Accessibility settings</h2>
+      <div class="a11y-row"><span id="ts-label">Text size</span>
+        <span class="seg" role="group" aria-labelledby="ts-label">
+          <button class="btn small" type="button" id="ts-dec" aria-label="Decrease text size">A−</button>
+          <button class="btn small" type="button" id="ts-reset" aria-label="Reset text size">A</button>
+          <button class="btn small" type="button" id="ts-inc" aria-label="Increase text size">A+</button>
+        </span></div>
+      <div class="a11y-row"><label class="switch" for="opt-hc"><input type="checkbox" id="opt-hc"> High contrast</label></div>
+      <div class="a11y-row"><label class="switch" for="opt-dys"><input type="checkbox" id="opt-dys"> Readable font &amp; spacing</label></div>
+      <div class="a11y-row"><label class="switch" for="opt-ul"><input type="checkbox" id="opt-ul"> Underline all links</label></div>
+      <div class="a11y-row"><label class="switch" for="opt-rm"><input type="checkbox" id="opt-rm"> Reduce motion</label></div>
+      <div class="a11y-row"><button class="btn small" type="button" id="a11y-reset">Reset all</button><a href="#accessibility">Accessibility statement</a></div>
     </div>
-
-    <iframe id="video" src="" allowfullscreen></iframe>
   </div>
+</header>
 
-  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-  <script src="script.js"></script>
+<main id="main" tabindex="-1">
+
+<!-- ================= HOME ================= -->
+<section class="hero wrap" id="home" aria-labelledby="h-title">
+  <div class="glass hero-card">
+    <h1 id="h-title">Nepal<span>Epedia</span></h1>
+    <p><strong>Nepal-Encyclopedia</strong> – your all-in-one guide to Nepal: every district, city, mountain, lake, park and sacred place on a single interactive map.</p>
+    <!-- ✏️ FILL-IN: short welcome / mission paragraph -->
+    <p class="fill" data-fill="welcome">Write a 2–3 sentence welcome: who NepalEpedia is for and what visitors can find here.</p>
+    <div class="cta">
+      <a class="btn primary" href="#explore">🗺️ Open the map</a>
+      <a class="btn" href="#places">📋 Browse all places</a>
+      <a class="btn" href="#guide">🧭 Travel guide</a>
+    </div>
+    <div class="stats" aria-label="Site statistics">
+      <div class="stat"><b data-stat="places">–</b><span>Unique places</span></div>
+      <div class="stat"><b data-stat="districts">77</b><span>Districts</span></div>
+      <div class="stat"><b data-stat="cities">17</b><span>Metro &amp; sub-metro cities</span></div>
+      <div class="stat"><b data-stat="peaks">–</b><span>Major peaks</span></div>
+      <div class="stat"><b data-stat="unesco">–</b><span>UNESCO-tagged sites</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec wrap" id="about" aria-labelledby="about-t">
+  <h2 id="about-t">About Nepal</h2>
+  <p class="lead">A quick introduction to the country, its landscapes and its people.</p>
+  <div class="cards">
+    <article class="card glass"><span class="emoji" aria-hidden="true">🌏</span><h3>Overview</h3>
+      <!-- ✏️ FILL-IN: country overview -->
+      <p class="fill" data-fill="about-overview">Capital, population, area, government, seven provinces and 77 districts.</p></article>
+    <article class="card glass"><span class="emoji" aria-hidden="true">🏔️</span><h3>Geography &amp; Nature</h3>
+      <!-- ✏️ FILL-IN: geography -->
+      <p class="fill" data-fill="about-geography">Terai, hills and Himalaya; eight of the world’s fourteen 8,000 m peaks; rivers, lakes, national parks.</p></article>
+    <article class="card glass"><span class="emoji" aria-hidden="true">📜</span><h3>History</h3>
+      <!-- ✏️ FILL-IN: history -->
+      <p class="fill" data-fill="about-history">Kirat, Licchavi and Malla eras, unification, Rana period, republic.</p></article>
+    <article class="card glass"><span class="emoji" aria-hidden="true">🙏</span><h3>People &amp; Religion</h3>
+      <!-- ✏️ FILL-IN: people and religion -->
+      <p class="fill" data-fill="about-people">Ethnic and linguistic diversity, Hinduism, Buddhism, Kirat and other traditions.</p></article>
+  </div>
+</section>
+
+<!-- ================= MAP ================= -->
+<section class="sec wrap" id="explore" aria-labelledby="map-t">
+  <h2 id="map-t">Interactive map of Nepal</h2>
+  <p class="lead">Switch layers, filter by category, province or district, and click any pin for details. Places that belong to several areas appear under each of them.</p>
+  <!-- ✏️ FILL-IN: how to use the map -->
+  <p class="fill" data-fill="map-intro">Optional: add tips for using the map or what the pin colours mean.</p>
+  <div class="explorer">
+    <aside class="glass filters" aria-label="Map and table filters">
+      <div class="field"><label for="q">Search places</label><input type="search" id="q" placeholder="e.g. Lumbini, lake, Mustang" autocomplete="off"></div>
+      <fieldset>
+        <legend>Categories (layers)</legend>
+        <div class="chips" id="chips"></div>
+      </fieldset>
+      <div class="row" style="margin-bottom:.9rem">
+        <button class="btn small" type="button" id="show-all">✅ Show all pins</button>
+        <button class="btn small" type="button" id="hide-all">🚫 Hide all pins</button>
+      </div>
+      <div class="field"><label for="f-scope">Area type</label>
+        <select id="f-scope"><option value="all">Districts + cities</option><option value="D">Districts only</option><option value="M">Metropolitan cities only</option><option value="S">Sub-metropolitan cities only</option></select></div>
+      <div class="field"><label for="f-prov">Province</label><select id="f-prov"></select></div>
+      <div class="field"><label for="f-unit">District / city</label><select id="f-unit"></select></div>
+      <fieldset>
+        <legend>Pin accuracy</legend>
+        <div class="row">
+          <label class="switch"><input type="checkbox" class="conf" value="H" checked> High</label>
+          <label class="switch"><input type="checkbox" class="conf" value="M" checked> Medium</label>
+          <label class="switch"><input type="checkbox" class="conf" value="L" checked> Approx.</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Base map (roads, rivers, terrain)</legend>
+        <div class="field"><label class="sr-only" for="f-base">Base map</label>
+          <select id="f-base">
+            <option value="street">Street map – roads &amp; cities</option>
+            <option value="topo">Terrain – rivers, contours &amp; peaks</option>
+            <option value="sat">Satellite</option>
+            <option value="dark">Night map</option>
+          </select></div>
+        <label class="switch"><input type="checkbox" id="f-trails"> Hiking trails overlay</label>
+        <label class="switch" style="margin-top:.4rem"><input type="checkbox" id="f-cluster" checked> Group nearby pins</label>
+      </fieldset>
+      <button class="btn small" type="button" id="reset-filters">↺ Reset all filters</button>
+      <p class="count" id="count" role="status" aria-live="polite"></p>
+    </aside>
+
+    <div class="glass map-card">
+      <div class="map-tools">
+        <button class="btn small" type="button" id="fit-nepal">🇳🇵 Zoom to Nepal</button>
+        <button class="btn small" type="button" id="fit-results">🎯 Zoom to results</button>
+        <button class="btn small" type="button" id="locate">📍 My location</button>
+      </div>
+      <div id="nepal-map" role="region" aria-label="Interactive map of Nepal. A full list of the same places is in the table below.">
+        <div class="map-fallback" id="map-fallback"><p>Loading map… If it does not appear, check your internet connection. The full list of places is available in the table below.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TABLE ================= -->
+<section class="sec wrap" id="places" aria-labelledby="places-t">
+  <h2 id="places-t">All places</h2>
+  <p class="lead">The table follows the same filters as the map. Sort any column; use “Details” for the full entry.</p>
+  <div class="glass" style="padding:1rem">
+    <div class="table-tools">
+      <div class="grow"><label for="q2" class="sr-only">Search places</label><input type="search" id="q2" placeholder="Search the table…" autocomplete="off"></div>
+      <label for="pagesize" style="display:flex;gap:.4rem;align-items:center">Rows
+        <select id="pagesize" style="width:auto"><option>25</option><option selected>50</option><option>100</option><option value="9999">All</option></select></label>
+      <button class="btn small" type="button" id="csv">⬇️ Download CSV</button>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Places table, scrollable">
+      <table id="tbl">
+        <caption id="tbl-cap">Places</caption>
+        <thead><tr id="thead"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="more"><button class="btn" type="button" id="more" hidden>Show more rows</button></div>
+  </div>
+</section>
+
+<!-- ================= PROVINCES ================= -->
+<section class="sec wrap" id="provinces" aria-labelledby="prov-t">
+  <h2 id="prov-t">Provinces &amp; districts</h2>
+  <p class="lead">Nepal has 7 provinces and 77 districts. Pick a district to focus the map on it.</p>
+  <div class="cards">
+      <article class="card glass" data-province="Koshi">
+        <span class="emoji" aria-hidden="true">🏔️</span>
+        <h3>Koshi Province</h3>
+        <p class="pbadge" data-pcount></p>
+        <!-- ✏️ FILL-IN: overview paragraph for Koshi Province -->
+        <p class="fill" data-fill="province-koshi">Write 2–4 sentences about Koshi Province (geography, culture, best season, how to get there). Hint: Eastern hills and Terai, home to Everest and Kanchenjunga.</p>
+        <div class="dlist" role="group" aria-label="Districts of Koshi Province"></div>
+        <button class="btn small" data-show-province="Koshi">Show Koshi on the map</button>
+      </article>
+      <article class="card glass" data-province="Madhesh">
+        <span class="emoji" aria-hidden="true">🌾</span>
+        <h3>Madhesh Province</h3>
+        <p class="pbadge" data-pcount></p>
+        <!-- ✏️ FILL-IN: overview paragraph for Madhesh Province -->
+        <p class="fill" data-fill="province-madhesh">Write 2–4 sentences about Madhesh Province (geography, culture, best season, how to get there). Hint: Fertile plains, Janakpur and the Mithila culture.</p>
+        <div class="dlist" role="group" aria-label="Districts of Madhesh Province"></div>
+        <button class="btn small" data-show-province="Madhesh">Show Madhesh on the map</button>
+      </article>
+      <article class="card glass" data-province="Bagmati">
+        <span class="emoji" aria-hidden="true">🛕</span>
+        <h3>Bagmati Province</h3>
+        <p class="pbadge" data-pcount></p>
+        <!-- ✏️ FILL-IN: overview paragraph for Bagmati Province -->
+        <p class="fill" data-fill="province-bagmati">Write 2–4 sentences about Bagmati Province (geography, culture, best season, how to get there). Hint: Kathmandu Valley, Chitwan and the central Himalaya.</p>
+        <div class="dlist" role="group" aria-label="Districts of Bagmati Province"></div>
+        <button class="btn small" data-show-province="Bagmati">Show Bagmati on the map</button>
+      </article>
+      <article class="card glass" data-province="Gandaki">
+        <span class="emoji" aria-hidden="true">⛰️</span>
+        <h3>Gandaki Province</h3>
+        <p class="pbadge" data-pcount></p>
+        <!-- ✏️ FILL-IN: overview paragraph for Gandaki Province -->
+        <p class="fill" data-fill="province-gandaki">Write 2–4 sentences about Gandaki Province (geography, culture, best season, how to get there). Hint: Pokhara, the Annapurnas, Mustang and Manang.</p>
+        <div class="dlist" role="group" aria-label="Districts of Gandaki Province"></div>
+        <button class="btn small" data-show-province="Gandaki">Show Gandaki on the map</button>
+      </article>
+      <article class="card glass" data-province="Lumbini">
+        <span class="emoji" aria-hidden="true">☸️</span>
+        <h3>Lumbini Province</h3>
+        <p class="pbadge" data-pcount></p>
+        <!-- ✏️ FILL-IN: overview paragraph for Lumbini Province -->
+        <p class="fill" data-fill="province-lumbini">Write 2–4 sentences about Lumbini Province (geography, culture, best season, how to get there). Hint: Birthplace of the Buddha, Bardia and western hills.</p>
+        <div class="dlist" role="group" aria-label="Districts of Lumbini Province"></div>
+        <button class="btn small" data-show-province="Lumbini">Show Lumbini on the map</button>
+      </article>
+      <article class="card glass" data-province="Karnali">
+        <span class="emoji" aria-hidden="true">🏞️</span>
+        <h3>Karnali Province</h3>
+        <p class="pbadge" data-pcount></p>
+        <!-- ✏️ FILL-IN: overview paragraph for Karnali Province -->
+        <p class="fill" data-fill="province-karnali">Write 2–4 sentences about Karnali Province (geography, culture, best season, how to get there). Hint: Remote far-west highlands: Rara Lake and Dolpo.</p>
+        <div class="dlist" role="group" aria-label="Districts of Karnali Province"></div>
+        <button class="btn small" data-show-province="Karnali">Show Karnali on the map</button>
+      </article>
+      <article class="card glass" data-province="Sudurpashchim">
+        <span class="emoji" aria-hidden="true">🌄</span>
+        <h3>Sudurpashchim Province</h3>
+        <p class="pbadge" data-pcount></p>
+        <!-- ✏️ FILL-IN: overview paragraph for Sudurpashchim Province -->
+        <p class="fill" data-fill="province-sudurpashchim">Write 2–4 sentences about Sudurpashchim Province (geography, culture, best season, how to get there). Hint: Far-western Terai, Khaptad and the Api-Saipal Himal.</p>
+        <div class="dlist" role="group" aria-label="Districts of Sudurpashchim Province"></div>
+        <button class="btn small" data-show-province="Sudurpashchim">Show Sudurpashchim on the map</button>
+      </article>
+  </div>
+</section>
+
+<!-- ================= GUIDE ================= -->
+<section class="sec wrap" id="guide" aria-labelledby="guide-t">
+  <h2 id="guide-t">Travel guide</h2>
+  <p class="lead">Practical information to plan your journey.</p>
+  <div class="cards">
+      <article class="card glass" id="guide-visas">
+        <span class="emoji" aria-hidden="true">🛂</span>
+        <h3>Visas & Permits</h3>
+        <!-- ✏️ FILL-IN: Visas & Permits -->
+        <p class="fill" data-fill="visas">Visa on arrival, TIMS card, national park and conservation area permits, restricted-area permits.</p>
+      </article>
+      <article class="card glass" id="guide-transport">
+        <span class="emoji" aria-hidden="true">✈️</span>
+        <h3>Getting There & Around</h3>
+        <!-- ✏️ FILL-IN: Getting There & Around -->
+        <p class="fill" data-fill="transport">Flights to Kathmandu, border crossings, buses, domestic flights, jeeps, trekking logistics.</p>
+      </article>
+      <article class="card glass" id="guide-weather">
+        <span class="emoji" aria-hidden="true">🌦️</span>
+        <h3>Best Time & Weather</h3>
+        <!-- ✏️ FILL-IN: Best Time & Weather -->
+        <p class="fill" data-fill="weather">Seasons, monsoon, trekking windows, altitude and temperature notes.</p>
+      </article>
+      <article class="card glass" id="guide-trekking">
+        <span class="emoji" aria-hidden="true">🥾</span>
+        <h3>Trekking & Mountaineering</h3>
+        <!-- ✏️ FILL-IN: Trekking & Mountaineering -->
+        <p class="fill" data-fill="trekking">Popular treks, difficulty, guides vs. porters, acclimatisation, peak permits.</p>
+      </article>
+      <article class="card glass" id="guide-pilgrimage">
+        <span class="emoji" aria-hidden="true">🛕</span>
+        <h3>Pilgrimage & Sacred Sites</h3>
+        <!-- ✏️ FILL-IN: Pilgrimage & Sacred Sites -->
+        <p class="fill" data-fill="pilgrimage">Hindu and Buddhist circuits: Pashupatinath, Muktinath, Lumbini, Janakpur and more.</p>
+      </article>
+      <article class="card glass" id="guide-culture">
+        <span class="emoji" aria-hidden="true">🎭</span>
+        <h3>Culture & Festivals</h3>
+        <!-- ✏️ FILL-IN: Culture & Festivals -->
+        <p class="fill" data-fill="culture">Dashain, Tihar, Holi, Buddha Jayanti, Indra Jatra; ethnic groups and etiquette.</p>
+      </article>
+      <article class="card glass" id="guide-food">
+        <span class="emoji" aria-hidden="true">🍛</span>
+        <h3>Food & Drink</h3>
+        <!-- ✏️ FILL-IN: Food & Drink -->
+        <p class="fill" data-fill="food">Dal bhat, momo, newari khaja, regional dishes, tea and safe-water tips.</p>
+      </article>
+      <article class="card glass" id="guide-safety">
+        <span class="emoji" aria-hidden="true">🏥</span>
+        <h3>Health & Safety</h3>
+        <!-- ✏️ FILL-IN: Health & Safety -->
+        <p class="fill" data-fill="safety">Altitude sickness, vaccinations, insurance, emergency numbers, scams, travelling responsibly.</p>
+      </article>
+      <article class="card glass" id="guide-money">
+        <span class="emoji" aria-hidden="true">💵</span>
+        <h3>Money, Language & Connectivity</h3>
+        <!-- ✏️ FILL-IN: Money, Language & Connectivity -->
+        <p class="fill" data-fill="money">Currency, ATMs, tipping, common Nepali phrases, SIM cards and internet.</p>
+      </article>
+  </div>
+</section>
+
+<!-- ================= PRIVACY ================= -->
+<section class="sec wrap" id="privacy" aria-labelledby="privacy-t">
+  <h2 id="privacy-t">Privacy</h2>
+  <div class="glass legal">
+    <p>NepalEpedia is a static website. It has no accounts, no forms, no advertising and no analytics or tracking cookies of its own.</p>
+    <h3>What is stored on your device</h3>
+    <ul>
+      <li>Only your display preferences (night/day mode, text size, contrast and similar options) are saved in your browser’s local storage so the site remembers them. Nothing is sent to us. Clear your browser data to remove them.</li>
+    </ul>
+    <h3>Third-party services</h3>
+    <ul>
+      <li>Map tiles and libraries are loaded from third parties such as OpenStreetMap, OpenTopoMap, CARTO, Esri, Waymarked Trails and cdnjs. Like any website you visit, their servers can see your IP address and browser details when tiles load. See their own privacy policies.</li>
+      <li>Fonts may be loaded from Google Fonts. Links such as “Open in Google Maps” leave this site and are governed by Google’s policy.</li>
+    </ul>
+    <h3>Your location</h3>
+    <ul><li>The “My location” button asks your browser for permission and only runs when you press it. The result is used in your browser to show a dot on the map and is not transmitted or stored by this site.</li></ul>
+    <!-- ✏️ FILL-IN: contact details / data controller / extra policy text -->
+    <p class="fill" data-fill="privacy-contact">Add your contact e-mail, organisation name and any extra policy wording required where you publish this site.</p>
+  </div>
+</section>
+
+<!-- ================= ACCESSIBILITY ================= -->
+<section class="sec wrap" id="accessibility" aria-labelledby="acc-t">
+  <h2 id="acc-t">Accessibility statement</h2>
+  <div class="glass legal">
+    <p>We want NepalEpedia to be usable by everyone. Built-in features:</p>
+    <ul>
+      <li>Skip link, logical headings, landmarks and full keyboard operation (including map pins, filters, sortable table and dialogs).</li>
+      <li>Day and night themes that follow your system setting, plus a manual switch.</li>
+      <li>Adjustable text size, high-contrast mode, readable font and spacing, underlined links and reduced motion (also respects your system’s “reduce motion”).</li>
+      <li>Category colours are always paired with icons and text labels; colour is never the only signal.</li>
+      <li>Every pin on the map is also listed in the sortable, searchable table, which is the fully accessible alternative to the map.</li>
+      <li>Status changes (such as the number of results) are announced to screen readers.</li>
+    </ul>
+    <p><strong>Known limitations:</strong> the underlying map tiles come from third parties and may not be fully accessible. Pin positions are approximate, as shown by the “pin accuracy” label.</p>
+    <!-- ✏️ FILL-IN: accessibility feedback contact -->
+    <p class="fill" data-fill="a11y-contact">Add how people can report an accessibility problem (e-mail or form).</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <div class="glass site-footer">
+    <div class="foot-nav"><a href="#home">Home</a><a href="#explore">Map</a><a href="#places">Places</a><a href="#privacy">Privacy</a><a href="#accessibility">Accessibility</a></div>
+    <p><strong>NepalEpedia</strong> · Nepal-Encyclopedia · © <span id="year"></span>. Pin coordinates were compiled from general geographic knowledge and are approximate – always confirm locations and local conditions (permits, weather, road status) before travelling.</p>
+    <p>Maps: © OpenStreetMap contributors · OpenTopoMap · CARTO · Esri · Waymarked Trails. Map engine: Leaflet.</p>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <div class="dlg">
+    <div class="dlg-head"><div><h3 id="d-title"></h3><span class="badge" id="d-cat"></span></div>
+      <button class="icon-btn" type="button" id="d-close" aria-label="Close details">✕</button></div>
+    <dl class="meta" id="d-meta"></dl>
+    <div id="d-desc"></div>
+    <div class="links" id="d-links"></div>
+  </div>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
