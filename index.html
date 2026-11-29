@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.min.css">
 <link rel="stylesheet" href="style.css">
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -63,6 +64,7 @@
 <!-- ================= HOME ================= -->
 <section class="hero wrap" id="home" aria-labelledby="h-title">
   <div class="glass hero-card">
+    <div class="hero-text">
     <h1 id="h-title">Nepal<span>Epedia</span></h1>
     <p><strong>Nepal-Encyclopedia</strong> – your all-in-one guide to Nepal: every district, city, mountain, lake, park and sacred place on a single interactive map.</p>
     <!-- ✏️ FILL-IN: short welcome / mission paragraph -->
@@ -79,6 +81,20 @@
       <div class="stat"><b data-stat="peaks">–</b><span>Major peaks</span></div>
       <div class="stat"><b data-stat="unesco">–</b><span>UNESCO-tagged sites</span></div>
     </div>
+    </div>
+<div class="hero-3d" id="hero3d" role="img" aria-label="Stylised 3D map of Nepal in the colours of the national flag, with pins at Kathmandu, Pokhara, Lumbini, Everest, Janakpur, Chitwan and Rara Lake">
+  <svg class="np-flag" viewBox="0 0 100 124" aria-hidden="true">
+    <path d="M6 4 L88 60 H40 L88 120 H6 Z" fill="#dc143c" stroke="#003893" stroke-width="6" stroke-linejoin="round"/>
+    <!-- moon -->
+    <circle cx="23" cy="36" r="11" fill="#fff"/><circle cx="23" cy="31" r="10" fill="#dc143c"/>
+    <!-- sun -->
+    <g transform="translate(22 90)" fill="#fff">
+      <circle r="7"/>
+      <g id="sunrays"></g>
+    </g>
+  </svg>
+  <div class="float"><div class="scene" id="np-scene"></div></div>
+</div>
   </div>
 </section>
 
@@ -374,6 +390,11 @@
     <div class="links" id="d-links"></div>
   </div>
 </dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
