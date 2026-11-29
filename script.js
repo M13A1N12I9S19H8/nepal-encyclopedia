@@ -1,3 +1,15 @@
+(function () {
+  if (typeof PLACES === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function () {
+      var m = document.createElement('div');
+      m.setAttribute('role', 'alert');
+      m.style.cssText = 'position:fixed;inset:auto 1rem 1rem 1rem;z-index:99999;background:#b3261e;color:#fff;padding:1rem;border-radius:12px;font:600 16px system-ui';
+      m.textContent = 'NepalEpedia: data.js was not found. Upload data.js to the same folder as index.html (file names are case-sensitive), or use the single-file version.';
+      document.body.appendChild(m);
+    });
+    return;
+  }
+})();
 /* =====================================================================
    NepalEpedia - application logic (no build step, no dependencies besides Leaflet)
    Data lives in data.js (PLACES). Paragraph placeholders live in index.html.
@@ -404,4 +416,51 @@
   /* ---------- boot ---------- */
   buildHead(); buildFilters(); applyA11y(); stats();
   initMap(); setTheme(initialTheme, false); wire(); update({ zoom: false });
+})();
+
+/* ===== HERO 3D NEPAL (paste in a <script> before </body>) ===== */
+(function () {
+  var scene = document.getElementById('np-scene'); if (!scene) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  // Stylised outline [lon, lat] - simplified, not a survey-accurate boundary.
+  var OUT = [[80.55,30.45],[81.2,30.2],[81.8,30.35],[82.2,30.1],[82.7,29.7],[83.2,29.4],[83.9,29.3],[84.2,28.85],[84.5,28.75],[85.0,28.45],[85.4,28.2],[85.9,28.2],[86.4,28.1],[86.9,27.9],[87.4,27.85],[88.0,27.9],[88.2,27.8],[88.2,27.4],[88.1,26.5],[87.5,26.4],[86.5,26.45],[85.5,26.6],[84.8,27.0],[84.0,27.4],[83.3,27.35],[82.5,27.6],[81.7,28.1],[81.2,28.35],[80.6,28.75],[80.06,28.8],[80.15,29.2],[80.5,29.7],[80.2,30.1]];
+  var PINS = [[85.32,27.72],[83.99,28.21],[83.28,27.47],[86.93,27.99],[85.93,26.73],[84.35,27.5],[82.09,29.53]];
+  var X = function (lon) { return ((lon - 79.9) * 88 + 8).toFixed(1); };
+  var Y = function (lat) { return ((30.7 - lat) * 100 + 8).toFixed(1); };
+  var d = 'M' + OUT.map(function (p) { return X(p[0]) + ' ' + Y(p[1]); }).join(' L') + ' Z';
+  function layer(z, fill, stroke, extra) {
+    var s = document.createElementNS(NS, 'svg');
+    s.setAttribute('class', 'layer'); s.setAttribute('viewBox', '0 0 740 460'); s.setAttribute('aria-hidden', 'true');
+    s.style.transform = 'translateZ(' + z + 'px)';
+    s.innerHTML = '<path d="' + d + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="9" stroke-linejoin="round"' : '') + '/>' + (extra || '');
+    scene.appendChild(s);
+  }
+  // soft ground shadow
+  var sh = document.createElementNS(NS, 'svg');
+  sh.setAttribute('class', 'layer'); sh.setAttribute('viewBox', '0 0 740 460'); sh.setAttribute('aria-hidden', 'true');
+  sh.style.transform = 'translateZ(-6px) translate(14px,18px)';
+  sh.innerHTML = '<defs><filter id="npblur"><feGaussianBlur stdDeviation="9"/></filter></defs><path d="' + d + '" fill="rgba(0,0,0,.45)" filter="url(#npblur)"/>';
+  scene.appendChild(sh);
+  // extruded sides: stacked slices, dark blue edge -> crimson
+  var N = 14;
+  for (var i = 0; i < N; i++) layer(i * 3, i % 2 ? '#8f0f2b' : '#a3122f', '#00266b');
+  // top face + glowing pins
+  var pins = PINS.map(function (p) {
+    var x = X(p[0]), y = Y(p[1]);
+    return '<circle class="np-pin" cx="' + x + '" cy="' + y + '" r="7" fill="#fff"/><circle cx="' + x + '" cy="' + y + '" r="5.5" fill="#fff" stroke="#003893" stroke-width="2.5"/>';
+  }).join('');
+  layer(N * 3, '#dc143c', '#003893', '<path d="' + d + '" fill="url(#npshine)"/>' + pins +
+    '<defs><linearGradient id="npshine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>');
+  // sun rays on the flag
+  var rays = document.getElementById('sunrays');
+  if (rays) { var h = ''; for (var k = 0; k < 12; k++) { h += '<polygon points="-1.6,-8 1.6,-8 0,-13" transform="rotate(' + (k * 30) + ')"/>'; } rays.innerHTML = h; }
+  // pointer tilt (off for reduced motion)
+  var box = document.getElementById('hero3d');
+  var still = function () { return document.documentElement.classList.contains('rm') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
+  box.addEventListener('pointermove', function (e) {
+    if (still()) return; var r = box.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    scene.style.setProperty('--rx', (44 - y * 12) + 'deg'); scene.style.setProperty('--rz', (-12 + x * 16) + 'deg');
+  });
+  box.addEventListener('pointerleave', function () { scene.style.removeProperty('--rx'); scene.style.removeProperty('--rz'); });
 })();
