@@ -169,6 +169,11 @@ footer .foot-nav{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem}
 .dlist{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0 .8rem}
 .pbadge{font-size:.8rem;color:var(--ink-soft);font-weight:600}
 
+/* ---- performance / night map ---- */
+.night-tiles{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9) saturate(.8)}
+.map-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--glass-strong)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
 /* ===== HERO 3D NEPAL (paste at the end of your CSS) ===== */
 .hero-card{grid-template-columns:1fr}
 @media (min-width:960px){.hero-card{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center}}
@@ -176,7 +181,7 @@ footer .foot-nav{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem}
 .hero-text .stats{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
 .hero-3d{position:relative;min-height:300px;display:grid;place-items:center;perspective:1100px;isolation:isolate}
 .hero-3d::before{content:"";position:absolute;inset:8% 4%;z-index:-1;border-radius:50%;
-  background:radial-gradient(closest-side,color-mix(in srgb,#dc143c 38%,transparent),transparent 72%);filter:blur(24px)}
+  background:radial-gradient(closest-side,color-mix(in srgb,#dc143c 38%,transparent),transparent 72%)}
 html[data-theme="dark"] .hero-3d::before{background:radial-gradient(closest-side,color-mix(in srgb,#dc143c 55%,transparent),color-mix(in srgb,#003893 25%,transparent) 55%,transparent 75%)}
 .float{width:min(100%,540px);transform-style:preserve-3d;animation:np-drift 7s ease-in-out infinite}
 .scene{position:relative;width:100%;aspect-ratio:740/460;transform-style:preserve-3d;
@@ -190,3 +195,5 @@ html[data-theme="dark"] .hero-3d::before{background:radial-gradient(closest-side
 @keyframes np-pulse{0%{opacity:1;transform:scale(1)}70%,100%{opacity:.0;transform:scale(2.6)}}
 html.rm .float,html.rm .np-flag,html.rm .np-pin{animation:none!important}
 @media (prefers-reduced-motion:reduce){.float,.np-flag,.np-pin{animation:none!important}}
+
+.hero-3d.paused .float,.hero-3d.paused .np-flag,.hero-3d.paused .np-pin{animation-play-state:paused}
