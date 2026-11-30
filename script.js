@@ -116,6 +116,7 @@
     if (currentBase && map.hasLayer(baseLayers[currentBase])) map.removeLayer(baseLayers[currentBase]);
     baseLayers[key].addTo(map); currentBase = key;
     $('#f-base').value = key;
+    setTimeout(function () { map.invalidateSize(); }, 50);
   }
   function initMap() {
     var holder = $('#nepal-map');
@@ -126,7 +127,8 @@
     baseLayers.street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: osm });
     baseLayers.topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', { maxZoom: 17, subdomains: 'abc', attribution: osm + ', SRTM | © <a href="https://opentopomap.org">OpenTopoMap</a>' });
     baseLayers.sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, attribution: 'Tiles © Esri, Maxar, Earthstar Geographics' });
-    baseLayers.dark = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd', attribution: osm + ' © <a href="https://carto.com/attributions">CARTO</a>' });
+    baseLayers.dark = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'night-tiles', attribution: osm });
+    Object.keys(baseLayers).forEach(function (k) { var errs = 0; baseLayers[k].on('tileerror', function () { if (++errs === 8) announce('Some map tiles are not loading. Check your connection or try another base map.'); }); });
     trails = L.tileLayer('https://tile.waymarkedtrails.org/hiking/{z}/{x}/{y}.png', { maxZoom: 18, opacity: .85, attribution: '© <a href="https://hiking.waymarkedtrails.org">Waymarked Trails</a>' });
     setBase(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'street');
 
@@ -463,4 +465,9 @@
     scene.style.setProperty('--rx', (44 - y * 12) + 'deg'); scene.style.setProperty('--rz', (-12 + x * 16) + 'deg');
   });
   box.addEventListener('pointerleave', function () { scene.style.removeProperty('--rx'); scene.style.removeProperty('--rz'); });
+  // pause animations when hero is off-screen or tab hidden (saves GPU so the map stays smooth)
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { box.classList.toggle('paused', !e[0].isIntersecting); }, { threshold: 0 }).observe(box);
+  }
+  document.addEventListener('visibilitychange', function () { box.classList.toggle('paused', document.hidden); });
 })();
